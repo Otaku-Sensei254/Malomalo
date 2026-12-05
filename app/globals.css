@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdfaf5;
+  --foreground: #221b16;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-cream: #fdfaf5;
+  --color-ivory: #f5efe3;
+  --color-espresso: #140f0c;
+  --color-espresso-soft: #211813;
+  --color-brown: #7a4b26;
+  --color-brown-dark: #422817;
+  --color-green: #3f6e4e;
+  --color-green-dark: #254931;
+  --color-green-light: #e8f0e4;
+  --color-gold: #d4a373;
+  --color-gold-light: #f0e0b0;
+  --color-ember: #e09f5a;
+  --color-terracotta: #c06c49;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.serif {
+  font-family: var(--font-heading);
+}
+
+.page-bg {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(212, 163, 115, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 30%, rgba(63, 110, 78, 0.1), transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(192, 108, 73, 0.08), transparent 42%),
+    #fdfaf5;
+}
+
+.glass-light {
+  background: rgba(255, 252, 247, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 14px 40px -14px rgba(56, 34, 18, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-dark {
+  background: rgba(20, 15, 12, 0.68);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(212, 163, 115, 0.24);
+  box-shadow:
+    0 24px 56px -18px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 245, 232, 0.09);
+}
+
+.glass-nav {
+  background: rgba(20, 15, 12, 0.72);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(212, 163, 115, 0.24);
+  box-shadow:
+    0 12px 36px -10px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 245, 232, 0.12);
+}
+
+.mesh-warm {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(212, 163, 115, 0.2), transparent 42%),
+    radial-gradient(circle at 82% 75%, rgba(63, 110, 78, 0.14), transparent 45%),
+    #f5efe3;
+}
+
+.mesh-dark {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(212, 163, 115, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 78%, rgba(192, 108, 73, 0.16), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(63, 110, 78, 0.12), transparent 55%),
+    #140f0c;
+}
+
+.card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #e0b07a 0%, #c28748 100%);
+}
+
+.section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
+  }
+}
