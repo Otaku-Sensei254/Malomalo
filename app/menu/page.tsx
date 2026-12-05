@@ -18,7 +18,7 @@ export default function Menu() {
             alt="Garden BBQ seating"
             className="w-full h-full object-cover opacity-55"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brown/90 via-brown/70 to-brown/50" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(212,163,115,0.22),transparent_50%)]" />
         </div>
         <div className="relative z-10 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
           <span className="inline-block px-4 py-1.5 rounded-full bg-gold text-brown text-xs font-bold tracking-wider uppercase mb-6">
