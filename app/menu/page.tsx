@@ -21,10 +21,13 @@ export default function Menu() {
           <div className="absolute inset-0 bg-gradient-to-b from-brown/70 via-brown/40 to-transparent" />
         </div>
         <div className="relative z-10 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gold text-brown text-xs font-bold tracking-wider uppercase mb-6">
+            Fresh from the kitchen
+          </span>
           <h1 className="serif text-4xl md:text-5xl font-bold text-cream mb-4 italic">The Menu</h1>
           <p className="text-lg text-ivory/90 mb-8 max-w-xl mx-auto leading-relaxed">
-            All prices in Kenyan Shillings (KSh). Available items ready to
-            order — we use Glovo for delivery.
+            Wood-fired Swahili classics, seafood, and sinia platters served all
+            day, every day.
           </p>
         </div>
       </section>
