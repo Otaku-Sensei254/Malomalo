@@ -16,47 +16,46 @@ function realDb(): DB {
   return _db;
 }
 
-// Thenable chainable mock used when DATABASE_URL is not configured.
-// Keeps the app runnable without a database; all operations are no-ops.
-class Chainable {
-  result: any[] = [];
-  then(resolve: (value: any[]) => void, _reject?: (err: any) => void): void {
-    resolve(this.result);
+class ChainableMock {
+  then(_resolve: (value: unknown[]) => void, _reject?: (err: unknown) => void): void {
+    _resolve([]);
   }
-  values(_obj: Record<string, any>) {
-    this.result = [{ id: "mock-id" }];
+  values(_obj: Record<string, unknown>): this {
     return this;
   }
-  set(_obj: Record<string, any>) {
-    this.result = [{}];
+  set(_obj: Record<string, unknown>): this {
     return this;
   }
-  from(_table: any) {
+  from(_table: unknown): this {
     return this;
   }
-  where(_cond: any) {
+  where(_cond: unknown): this {
     return this;
   }
-  orderBy(..._cols: any[]) {
+  orderBy(..._cols: unknown[]): this {
     return this;
   }
-  returning() {
-    return this;
+  returning(): unknown[] {
+    return [];
   }
 }
 
+const chainableMock = new ChainableMock();
+const noop = (): void => undefined;
+
 const mockDb = new Proxy({} as DB, {
-  get(_target, prop: string) {
-    if (["insert", "select", "update", "delete"].includes(prop)) {
-      return () => new Chainable();
+  get(_target, prop: string | symbol) {
+    const key = prop as string;
+    if (["insert", "select", "update", "delete"].includes(key)) {
+      return () => chainableMock;
     }
-    return () => undefined;
+    return noop;
   },
 });
 
 export const db = new Proxy({} as DB, {
-  get(_target, prop: string) {
+  get(_target, prop: string | symbol) {
     const target = process.env.DATABASE_URL ? realDb() : mockDb;
-    return (target as any)[prop];
+    return (target as DB)[prop as keyof DB];
   },
 });
