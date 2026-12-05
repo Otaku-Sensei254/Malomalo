@@ -14,8 +14,8 @@ export default function Menu() {
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-brown/10">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1556228452-4d783d6291b9?q=80&w=2000&auto=format&fit=crop"
-            alt="Swahili food spread"
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2000&auto=format&fit=crop"
+            alt="Garden BBQ seating"
             className="w-full h-full object-cover opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brown/70 via-brown/40 to-transparent" />
